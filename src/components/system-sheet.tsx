@@ -5,24 +5,24 @@ const boxes = [
     x: 28,
     y: 72,
     index: "01",
-    title: "Cloud",
-    note: "Azure and cost",
+    title: "Applications",
+    note: "Web and desktop",
     line: "M 204 111 H 236 V 196",
   },
   {
     x: 316,
     y: 72,
     index: "02",
-    title: "Infrastructure",
-    note: "Design and run",
+    title: "Cloud",
+    note: "Azure and cost",
     line: "M 316 111 H 284 V 196",
   },
   {
     x: 28,
     y: 286,
     index: "03",
-    title: "Recovery",
-    note: "Backup and DR",
+    title: "Infrastructure",
+    note: "Design and run",
     line: "M 204 325 H 236 V 252",
   },
   {
@@ -47,10 +47,10 @@ export function SystemSheet() {
         aria-labelledby={`${patternId}-title ${patternId}-desc`}
         className="h-auto w-full"
       >
-        <title id={`${patternId}-title`}>Four parts of the practice</title>
+        <title id={`${patternId}-title`}>The practice, applications first</title>
         <desc id={`${patternId}-desc`}>
-          Cloud, infrastructure, recovery, and Microsoft, joined as one
-          practice.
+          Web and desktop applications, then cloud, infrastructure, and
+          Microsoft.
         </desc>
         <defs>
           <pattern
@@ -206,11 +206,11 @@ export function SystemSheet() {
           fontSize="11"
           letterSpacing="1.2"
         >
-          AZURE · CLOUD · MICROSOFT
+          APPLICATIONS · CLOUD · AZURE
         </text>
       </svg>
       <figcaption className="border-t border-ink/10 px-4 py-3 font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase">
-        Cloud, infrastructure, recovery, and Microsoft
+        Applications first, then cloud, infrastructure, and Microsoft
       </figcaption>
     </figure>
   )

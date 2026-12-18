@@ -20,10 +20,10 @@ export default function Home() {
         <Container className="grid items-center gap-12 py-16 lg:grid-cols-12 lg:gap-10 lg:py-24">
           <div className="lg:col-span-7">
             <p className="font-mono text-[0.72rem] tracking-[0.18em] text-verdigris uppercase">
-              {site.role}
+              Preferred service
               <span className="text-rule"> / </span>
               <span className="text-muted-foreground">
-                Azure · Cloud · Fractional CTO
+                Web and desktop applications
               </span>
             </p>
             <h1 className="mt-5 max-w-3xl text-[2.55rem] leading-[1.02] tracking-[-0.03em] text-balance sm:text-6xl lg:text-[4.15rem]">
@@ -33,14 +33,15 @@ export default function Home() {
               </em>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Looking to reduce IT cost, modernize infrastructure, migrate to
-              the cloud, improve reliability, or set a strategy that supports
-              growth? I’m a senior infrastructure and enterprise architecture
-              consultant with nearly 30 years in IT. I do the engineering and
-              I advise the people who fund it.
+              The work I prefer is building web and desktop applications. Around
+              that, I reduce IT cost, modernize infrastructure, migrate to the
+              cloud, and advise on the strategy. Nearly 30 years in IT. I do
+              the engineering, and I advise the people who fund it.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <CtaLink href="/contact">Discuss a challenge</CtaLink>
+              <CtaLink href="/contact?intent=applications">
+                Discuss an application
+              </CtaLink>
               <CtaLink href="/engagements" variant="outline">
                 Fixed-price engagements
               </CtaLink>
@@ -129,7 +130,7 @@ export default function Home() {
               id="help-heading"
               className="mt-4 text-4xl tracking-[-0.03em] sm:text-5xl"
             >
-              Five areas. The same person across them.
+              The preferred work, and five around it.
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
               Technology should solve a business problem, cut expense that is
@@ -143,10 +144,10 @@ export default function Home() {
                   href={`/services#${practice.id}`}
                   className="group grid gap-3 border-t border-rule py-6 sm:grid-cols-12 sm:items-baseline sm:gap-8"
                 >
-                  <span className="font-mono text-xs tracking-[0.14em] text-verdigris sm:col-span-1">
-                    {practice.index}
+                  <span className="font-mono text-xs tracking-[0.14em] text-verdigris sm:col-span-2">
+                    {practice.preferred ? "Preferred" : practice.index}
                   </span>
-                  <span className="text-2xl tracking-tight transition-colors group-hover:text-verdigris sm:col-span-5">
+                  <span className="text-2xl tracking-tight transition-colors group-hover:text-verdigris sm:col-span-4">
                     {practice.title}
                   </span>
                   <span className="text-sm leading-relaxed text-muted-foreground sm:col-span-6">

@@ -6,7 +6,7 @@ import { practices } from "@/lib/services"
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Cloud architecture and cost, infrastructure and enterprise architecture, storage and disaster recovery, Microsoft enterprise, and fractional CTO consulting.",
+    "Web and desktop application development is the preferred service, with cloud, infrastructure, disaster recovery, Microsoft enterprise, and fractional CTO consulting around it.",
 }
 
 export default function ServicesPage() {
@@ -21,9 +21,9 @@ export default function ServicesPage() {
             How I can help your business.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Cloud, infrastructure, recovery, Microsoft, and the strategy that
-            holds them together. Vendor-neutral, and aimed at cost, reliability,
-            and a plan you can keep.
+            Web and desktop application development is the preferred service.
+            Around it: cloud, infrastructure, recovery, Microsoft, and the
+            strategy that holds them together.
           </p>
         </Container>
       </section>
@@ -55,7 +55,9 @@ export default function ServicesPage() {
         >
           <Container className="py-16 lg:py-24">
             <p className="font-mono text-[0.72rem] tracking-[0.18em] text-verdigris uppercase">
-              {practice.index}
+              {practice.preferred
+                ? `${practice.index} / Preferred`
+                : practice.index}
             </p>
             <div className="mt-4 grid gap-6 lg:grid-cols-12">
               <h2

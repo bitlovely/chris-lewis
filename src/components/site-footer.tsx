@@ -11,8 +11,8 @@ export function SiteFooter() {
             {site.legalName}
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            An independent infrastructure practice in the {site.location}.
-            Azure, Microsoft, and the strategy around them.
+            An independent practice in the {site.location}. Web and
+            desktop applications first, then the infrastructure around them.
           </p>
         </div>
         <div>

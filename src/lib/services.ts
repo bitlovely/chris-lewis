@@ -10,13 +10,36 @@ export type Practice = {
   title: string
   lede: string
   blurb?: string
+  preferred?: boolean
   offerings: Offering[]
 }
 
 export const practices: Practice[] = [
   {
-    id: "cloud",
+    id: "applications",
     index: "01",
+    short: "Applications",
+    title: "Web and desktop application development",
+    preferred: true,
+    blurb:
+      "The preferred work. Web applications and desktop software, built to be used and kept.",
+    lede: "This is the work I most want to take. A web application, a desktop application, or both, engineered so you can run them and change them. The infrastructure practice is here when the software needs a place to live.",
+    offerings: [
+      {
+        title: "Web application development",
+        summary:
+          "Applications people use in the browser, structured so the interface and the system behind it stay coherent.",
+      },
+      {
+        title: "Desktop application development",
+        summary:
+          "Software that installs and runs on the machine, built to be updated and supported.",
+      },
+    ],
+  },
+  {
+    id: "cloud",
+    index: "02",
     short: "Cloud",
     title: "Cloud architecture and cost",
     lede: "Azure is the center of the work. AWS and Oracle Cloud too, when they are the right place for the workload. The point is a migration you can finish and a bill you can defend.",
@@ -50,7 +73,7 @@ export const practices: Practice[] = [
   },
   {
     id: "infrastructure",
-    index: "02",
+    index: "03",
     short: "Infrastructure",
     title: "Infrastructure and enterprise architecture",
     lede: "Design, modernization, and the unglamorous work of making a data center or a virtual estate something you can still operate.",
@@ -84,7 +107,7 @@ export const practices: Practice[] = [
   },
   {
     id: "recovery",
-    index: "03",
+    index: "04",
     short: "Recovery",
     title: "Storage, backup, and disaster recovery",
     lede: "Backup that restores, storage that performs, and a disaster-recovery plan someone has actually thought through.",
@@ -117,7 +140,7 @@ export const practices: Practice[] = [
   },
   {
     id: "microsoft",
-    index: "04",
+    index: "05",
     short: "Microsoft",
     title: "Microsoft enterprise",
     lede: "Identity, mail, endpoints, and Windows. The Microsoft estate most companies already depend on, put in order.",
@@ -150,7 +173,7 @@ export const practices: Practice[] = [
   },
   {
     id: "strategy",
-    index: "05",
+    index: "06",
     short: "Strategy",
     title: "Strategy and fractional CTO consulting",
     blurb:
@@ -196,6 +219,7 @@ export const practices: Practice[] = [
 ]
 
 export const inquiries = [
+  { id: "applications", label: "Build a web or desktop application" },
   { id: "cost", label: "Reduce cloud or IT cost" },
   { id: "modernize", label: "Modernize infrastructure" },
   { id: "migrate", label: "Migrate to the cloud" },

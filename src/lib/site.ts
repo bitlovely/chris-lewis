@@ -12,7 +12,7 @@ export const site = {
   role: "IT infrastructure architect",
   discipline: "Azure, cloud, and fractional CTO consulting",
   description:
-    "Senior IT infrastructure and enterprise architecture consultant. Azure, cloud migration, Microsoft enterprise, and fractional technology leadership for businesses that want the expertise without the overhead.",
+    "Web and desktop application development, preferred, with Azure, infrastructure, Microsoft enterprise, and fractional technology leadership around it.",
 } as const
 
 export const nav = [
