@@ -5,8 +5,8 @@ const boxes = [
     x: 28,
     y: 72,
     index: "01",
-    title: "Application",
-    note: "The product",
+    title: "Cloud",
+    note: "Azure and cost",
     line: "M 204 111 H 236 V 196",
   },
   {
@@ -14,23 +14,23 @@ const boxes = [
     y: 72,
     index: "02",
     title: "Infrastructure",
-    note: "Where it runs",
+    note: "Design and run",
     line: "M 316 111 H 284 V 196",
   },
   {
     x: 28,
     y: 286,
     index: "03",
-    title: "Intelligence",
-    note: "What it can do",
+    title: "Recovery",
+    note: "Backup and DR",
     line: "M 204 325 H 236 V 252",
   },
   {
     x: 316,
     y: 286,
     index: "04",
-    title: "Operations",
-    note: "How it stays up",
+    title: "Microsoft",
+    note: "365 and identity",
     line: "M 316 325 H 284 V 252",
   },
 ]
@@ -47,10 +47,10 @@ export function SystemSheet() {
         aria-labelledby={`${patternId}-title ${patternId}-desc`}
         className="h-auto w-full"
       >
-        <title id={`${patternId}-title`}>A system in four parts</title>
+        <title id={`${patternId}-title`}>Four parts of the practice</title>
         <desc id={`${patternId}-desc`}>
-          Application, infrastructure, intelligence, and operations, joined as
-          one system.
+          Cloud, infrastructure, recovery, and Microsoft, joined as one
+          practice.
         </desc>
         <defs>
           <pattern
@@ -177,7 +177,7 @@ export function SystemSheet() {
           fontSize="9"
           letterSpacing="1.4"
         >
-          ONE SYSTEM
+          ONE PRACTICE
         </text>
         <line
           x1="28"
@@ -206,11 +206,11 @@ export function SystemSheet() {
           fontSize="11"
           letterSpacing="1.2"
         >
-          SOFTWARE · CLOUD · OPERATIONS
+          AZURE · CLOUD · MICROSOFT
         </text>
       </svg>
       <figcaption className="border-t border-ink/10 px-4 py-3 font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase">
-        The product, where it runs, what it can do, and how it stays up
+        Cloud, infrastructure, recovery, and Microsoft
       </figcaption>
     </figure>
   )

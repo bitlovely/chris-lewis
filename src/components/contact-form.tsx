@@ -5,7 +5,12 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { buildBrief, buildMailto } from "@/lib/brief"
-import { inquiries, inquiryById } from "@/lib/services"
+import {
+  engagementById,
+  formatPrice,
+  inquiries,
+  inquiryById,
+} from "@/lib/services"
 import { inbox } from "@/lib/site"
 import { cn } from "cn"
 import { useSearchParams } from "next/navigation"
@@ -35,14 +40,29 @@ const fieldClass =
 export function ContactFormFromQuery() {
   const params = useSearchParams()
   const intent = params.get("intent") ?? ""
-  return <ContactForm key={intent} intent={intent} />
+  const offer = params.get("offer") ?? ""
+  return (
+    <ContactForm key={`${intent}:${offer}`} intent={intent} offer={offer} />
+  )
 }
 
-export function ContactForm({ intent = "" }: { intent?: string }) {
+export function ContactForm({
+  intent = "",
+  offer = "",
+}: {
+  intent?: string
+  offer?: string
+}) {
+  const selectedOffer = engagementById(offer)
+  const offerLine = selectedOffer
+    ? `${selectedOffer.title} (${formatPrice(selectedOffer.price, selectedOffer.unit)})`
+    : ""
   const formId = useId()
   const [fields, setFields] = useState<Fields>(() => ({
     ...empty,
-    need: inquiryById(intent)?.id ?? "",
+    need:
+      inquiryById(intent)?.id ??
+      (selectedOffer ? selectedOffer.intent : ""),
   }))
   const [errors, setErrors] = useState<Errors>({})
   const [ready, setReady] = useState<string | null>(null)
@@ -94,7 +114,7 @@ export function ContactForm({ intent = "" }: { intent?: string }) {
       return
     }
     setCopied(false)
-    setReady(buildBrief(fields))
+    setReady(buildBrief({ ...fields, offer: offerLine || undefined }))
   }
 
   async function copyBrief() {
@@ -159,6 +179,12 @@ export function ContactForm({ intent = "" }: { intent?: string }) {
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-6">
+      {offerLine ? (
+        <p className="border border-rule bg-card px-4 py-3 text-sm leading-relaxed text-ink">
+          Starting point: {offerLine}. Describe the environment and I’ll
+          confirm whether this engagement fits.
+        </p>
+      ) : null}
       <div className="grid gap-6 sm:grid-cols-2">
         <Field
           id={`${formId}-name`}
@@ -239,7 +265,7 @@ export function ContactForm({ intent = "" }: { intent?: string }) {
         id={`${formId}-message`}
         label="The situation"
         error={errors.message}
-        note="What it is, what’s in the way, and what done looks like."
+        note="The environment, what’s in the way, and what done looks like."
       >
         <Textarea
           ref={messageRef}

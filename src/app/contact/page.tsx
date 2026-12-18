@@ -7,14 +7,14 @@ import { inbox } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Start a project",
   description:
-    "Tell me what you’re trying to build, fix, or grow. A short brief is enough to start.",
+    "Describe the infrastructure challenge. A short brief is enough to start, including from a fixed-price engagement.",
 }
 
 const prompts = [
-  "What you’re trying to build, fix, or grow",
-  "What’s already in place, including a draft an AI wrote",
-  "What’s getting in the way",
-  "What done looks like",
+  "What you are trying to reduce, modernize, or move",
+  "What is in place today: cloud, data center, Microsoft, backup",
+  "What is getting in the way",
+  "What a good outcome looks like, and when you need it",
 ]
 
 export default function ContactPage() {
@@ -30,13 +30,13 @@ export default function ContactPage() {
         </div>
         <aside className="order-1 lg:order-2 lg:col-span-4 lg:col-start-9">
           <p className="font-mono text-[0.72rem] tracking-[0.18em] text-verdigris uppercase">
-            Sheet 03 / Contact
+            Sheet 04 / Contact
           </p>
           <h1 className="mt-4 text-5xl tracking-[-0.03em] text-balance">
-            Let’s build something together.
+            Let’s discuss the challenge.
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            A few paragraphs is enough. You don’t need a specification.
+            A few paragraphs is enough. You don’t need a diagram.
           </p>
           <ol className="mt-8 space-y-4">
             {prompts.map((prompt, index) => (

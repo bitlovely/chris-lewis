@@ -9,16 +9,17 @@ export const site = {
   legalName: "Keel LLC",
   contactEmail: "",
   location: "United States",
-  role: "Senior software engineer",
-  discipline: "Cloud & infrastructure architect",
+  role: "IT infrastructure architect",
+  discipline: "Azure, cloud, and fractional CTO consulting",
   description:
-    "US-based senior software engineer for software development, cloud infrastructure, and systems architecture. Practical systems you can depend on and grow.",
+    "Senior IT infrastructure and enterprise architecture consultant. Azure, cloud migration, Microsoft enterprise, and fractional technology leadership for businesses that want the expertise without the overhead.",
 } as const
 
 export const nav = [
-  { href: "/", label: "Practice" },
-  { href: "/services", label: "Services" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", label: "Practice", sheet: "01" },
+  { href: "/services", label: "Services", sheet: "02" },
+  { href: "/engagements", label: "Engagements", sheet: "03" },
+  { href: "/contact", label: "Contact", sheet: "04" },
 ] as const
 
 export function inbox() {

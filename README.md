@@ -1,8 +1,8 @@
 # Keel
 
-A site for an independent engineering practice: software development, cloud and infrastructure architecture, and the operations work that keeps a system reliable.
+A site for an independent IT infrastructure practice: Azure and cloud, infrastructure architecture, storage and disaster recovery, Microsoft enterprise, and fractional CTO consulting.
 
-The name on the site is a stand-in. Put the LLC’s real name, and the inbox that should receive project briefs, in [`src/lib/site.ts`](src/lib/site.ts).
+The name on the site is a stand-in. Put the LLC’s real name, and the inbox that should receive project briefs, in [`src/lib/site.ts`](src/lib/site.ts). Service lines, results, and fixed-price engagements live in [`src/lib/services.ts`](src/lib/services.ts).
 
 ## Run it locally
 
@@ -20,8 +20,8 @@ npm run build
 
 ## What visitors can do
 
-- Read the practice, the three service lines, and the full list of work.
-- Start from a situation — a new business, a SaaS product, a modernization, infrastructure, a hard problem, or an AI-generated draft — and land in the contact form with that choice already selected.
+- Read the practice, the results, and the five service areas.
+- Choose a fixed-price engagement and land in the contact form with that engagement named.
 - Prepare a project brief. If `contactEmail` is set, the next step opens their email app with the note written. If it isn’t, they can copy the brief. The site does not store the note.
 
 ## Change the practice details

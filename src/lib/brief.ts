@@ -6,19 +6,21 @@ export type BriefInput = {
   company: string
   need: string
   message: string
+  offer?: string
 }
 
 export function buildBrief(input: BriefInput) {
   const need = inquiryById(input.need)?.label ?? input.need
   const company = input.company.trim() || "—"
-  return [
+  const lines = [
     `Name: ${input.name.trim()}`,
     `Email: ${input.email.trim()}`,
     `Company: ${company}`,
     `Need: ${need}`,
-    "",
-    input.message.trim(),
-  ].join("\n")
+  ]
+  if (input.offer) lines.push(`Starting point: ${input.offer}`)
+  lines.push("", input.message.trim())
+  return lines.join("\n")
 }
 
 export function buildMailto(email: string, brief: string, need: string) {

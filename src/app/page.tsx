@@ -1,9 +1,17 @@
 import { Container } from "@/components/container"
 import { CtaLink } from "@/components/cta-link"
 import { SystemSheet } from "@/components/system-sheet"
-import { practices, situations } from "@/lib/services"
+import {
+  engagements,
+  formatPrice,
+  levels,
+  practices,
+  results,
+} from "@/lib/services"
 import { site } from "@/lib/site"
 import Link from "next/link"
+
+const featured = engagements.filter((item) => item.featured)
 
 export default function Home() {
   return (
@@ -14,32 +22,35 @@ export default function Home() {
             <p className="font-mono text-[0.72rem] tracking-[0.18em] text-verdigris uppercase">
               {site.role}
               <span className="text-rule"> / </span>
-              <span className="text-muted-foreground">{site.discipline}</span>
+              <span className="text-muted-foreground">
+                Azure · Cloud · Fractional CTO
+              </span>
             </p>
-            <h1 className="mt-5 max-w-3xl text-[2.65rem] leading-[1.02] tracking-[-0.03em] text-balance sm:text-6xl lg:text-[4.4rem]">
-              Have an ambitious idea, or a{" "}
+            <h1 className="mt-5 max-w-3xl text-[2.55rem] leading-[1.02] tracking-[-0.03em] text-balance sm:text-6xl lg:text-[4.15rem]">
+              Enterprise-level IT expertise{" "}
               <em className="text-verdigris italic">
-                complex technical challenge
+                without the enterprise-level overhead.
               </em>
-              ?
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              I’m a US-based senior software engineer. I help businesses,
-              startups, and entrepreneurs design, build, modernize, and manage
-              reliable software and the infrastructure it runs on.
+              Looking to reduce IT cost, modernize infrastructure, migrate to
+              the cloud, improve reliability, or set a strategy that supports
+              growth? I’m a senior infrastructure and enterprise architecture
+              consultant with nearly 30 years in IT. I do the engineering and
+              I advise the people who fund it.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <CtaLink href="/contact">Start a project</CtaLink>
-              <CtaLink href="/services" variant="outline">
-                See how I can help
+              <CtaLink href="/contact">Discuss a challenge</CtaLink>
+              <CtaLink href="/engagements" variant="outline">
+                Fixed-price engagements
               </CtaLink>
             </div>
             <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-rule pt-6 sm:grid-cols-3">
-              <Fact term="Based" detail={site.location} />
-              <Fact term="Practice" detail="Software, cloud, infrastructure" />
+              <Fact term="Experience" detail="Nearly 30 years in IT" />
+              <Fact term="Stance" detail="Vendor-neutral" />
               <Fact
-                term="Approach"
-                detail="Architecture before a quick fix"
+                term="Based"
+                detail={site.location}
                 className="col-span-2 sm:col-span-1"
               />
             </dl>
@@ -50,27 +61,61 @@ export default function Home() {
         </Container>
       </section>
 
-      <section className="border-b border-rule" aria-labelledby="belief-heading">
-        <Container className="grid gap-8 py-16 lg:grid-cols-12 lg:py-24">
+      <section className="border-b border-rule" aria-labelledby="results-heading">
+        <Container className="py-16 lg:py-24">
+          <p className="font-mono text-[0.72rem] tracking-[0.18em] text-verdigris uppercase">
+            01 / Proven results
+          </p>
           <h2
-            id="belief-heading"
-            className="text-3xl leading-[1.15] tracking-[-0.03em] text-balance sm:text-4xl lg:col-span-6"
+            id="results-heading"
+            className="mt-4 max-w-2xl text-4xl tracking-[-0.03em] sm:text-5xl"
           >
-            Successful technology requires more than writing code or making
-            systems work.
+            Work that changed the bill, the uptime, or the plan.
           </h2>
-          <div className="max-w-xl space-y-5 text-base leading-relaxed text-muted-foreground lg:col-span-5 lg:col-start-8 lg:text-lg">
-            <p>
-              It requires the right architecture, thoughtful engineering,
-              security, reliability, and a clear understanding of the bigger
-              picture.
-            </p>
-            <p>
-              From web and desktop applications to cloud environments,
-              AI-powered systems, and complex infrastructure, I bring that
-              wider view to the problem in front of you.
-            </p>
-          </div>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            From infrastructure programs I led. No client names — the numbers
+            are the point.
+          </p>
+          <ul className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+            {results.map((item) => (
+              <li key={item.figure} className="border-t border-ink py-6">
+                <p className="font-heading text-4xl tracking-tight sm:text-5xl">
+                  {item.figure}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {item.label}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section className="bg-ink text-paper" aria-labelledby="levels-heading">
+        <Container className="py-16 lg:py-28">
+          <p className="font-mono text-[0.72rem] tracking-[0.18em] text-tide uppercase">
+            02 / Three levels
+          </p>
+          <h2
+            id="levels-heading"
+            className="mt-4 max-w-3xl text-4xl leading-[1.08] tracking-[-0.03em] text-balance sm:text-5xl"
+          >
+            Most practices stop at one of these. The useful part is having all
+            three.
+          </h2>
+          <ol className="mt-12 grid gap-10 lg:grid-cols-3">
+            {levels.map((level) => (
+              <li key={level.index} className="border-t border-paper/20 pt-6">
+                <p className="font-mono text-[0.72rem] tracking-[0.16em] text-tide">
+                  {level.index}
+                </p>
+                <h3 className="mt-3 text-3xl tracking-tight">{level.title}</h3>
+                <p className="mt-4 text-base leading-relaxed text-paper/80">
+                  {level.summary}
+                </p>
+              </li>
+            ))}
+          </ol>
         </Container>
       </section>
 
@@ -78,114 +123,34 @@ export default function Home() {
         <Container className="py-16 lg:py-24">
           <div className="max-w-2xl">
             <p className="font-mono text-[0.72rem] tracking-[0.18em] text-verdigris uppercase">
-              01 / How I can help
+              03 / How I can help
             </p>
             <h2
               id="help-heading"
               className="mt-4 text-4xl tracking-[-0.03em] sm:text-5xl"
             >
-              Three practices. One standard.
+              Five areas. The same person across them.
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-              Practical, secure, scalable, and maintainable — whether the work
-              is a product, the environment it runs in, or the systems that
-              keep it up.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-12 lg:grid-cols-3 lg:gap-8">
-            {practices.map((practice) => (
-              <article key={practice.id} className="border-t border-ink pt-6">
-                <p className="font-mono text-[0.72rem] tracking-[0.16em] text-verdigris">
-                  {practice.index}
-                </p>
-                <h3 className="mt-3 text-3xl leading-tight tracking-[-0.03em]">
-                  {practice.title}
-                </h3>
-                <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-                  {practice.lede}
-                </p>
-                <ul className="mt-6 space-y-2 text-sm text-ink">
-                  {practice.offerings.slice(0, 4).map((offering) => (
-                    <li key={offering.title} className="flex gap-3">
-                      <span aria-hidden className="mt-2 size-1 shrink-0 bg-verdigris" />
-                      <span>{offering.title}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href={`/services#${practice.id}`}
-                  className="mt-6 inline-flex items-center text-sm text-verdigris underline-offset-4 hover:underline"
-                >
-                  All {practice.offerings.length} in this practice
-                </Link>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-ink text-paper" aria-labelledby="beyond-heading">
-        <Container className="py-16 lg:py-28">
-          <p className="font-mono text-[0.72rem] tracking-[0.18em] text-tide uppercase">
-            02 / Engineering beyond code
-          </p>
-          <h2
-            id="beyond-heading"
-            className="mt-4 max-w-4xl text-4xl leading-[1.08] tracking-[-0.03em] text-balance sm:text-5xl lg:text-6xl"
-          >
-            You shouldn’t have to pay twice to solve the same problem.
-          </h2>
-          <div className="mt-10 grid gap-8 text-base leading-relaxed text-paper/80 lg:grid-cols-2 lg:text-lg">
-            <p>
-              I take a holistic approach to technology. I can help you build
-              the application, design the infrastructure it runs on, integrate
-              intelligent capabilities, and establish the systems needed to
-              operate it reliably.
-            </p>
-            <p>
-              I also specialize in taking AI-generated applications and turning
-              them into properly engineered software products that are ready
-              for real-world deployment. The goal is simple: the right
-              technical solution, built properly, so you can depend on it and
-              grow.
-            </p>
-          </div>
-        </Container>
-      </section>
-
-      <section className="border-b border-rule" aria-labelledby="work-heading">
-        <Container className="py-16 lg:py-24">
-          <div className="max-w-2xl">
-            <p className="font-mono text-[0.72rem] tracking-[0.18em] text-verdigris uppercase">
-              03 / Where this starts
-            </p>
-            <h2
-              id="work-heading"
-              className="mt-4 text-4xl tracking-[-0.03em] sm:text-5xl"
-            >
-              Bring the problem, not a specification.
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-              A new business, a SaaS platform, an application that needs to be
-              modernized, infrastructure that’s getting in the way, or a
-              technical problem that hasn’t yielded yet.
+              Technology should solve a business problem, cut expense that is
+              not earning its keep, and leave an operation that can grow.
             </p>
           </div>
           <ul className="mt-10 border-b border-rule">
-            {situations.map((item, index) => (
-              <li key={item.id}>
+            {practices.map((practice) => (
+              <li key={practice.id}>
                 <Link
-                  href={`/contact?intent=${item.id}`}
-                  className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-4 border-t border-rule py-5 sm:gap-8"
+                  href={`/services#${practice.id}`}
+                  className="group grid gap-3 border-t border-rule py-6 sm:grid-cols-12 sm:items-baseline sm:gap-8"
                 >
-                  <span className="font-mono text-xs tracking-[0.14em] text-verdigris">
-                    0{index + 1}
+                  <span className="font-mono text-xs tracking-[0.14em] text-verdigris sm:col-span-1">
+                    {practice.index}
                   </span>
-                  <span className="text-xl tracking-tight transition-colors group-hover:text-verdigris sm:text-2xl">
-                    {item.label}
+                  <span className="text-2xl tracking-tight transition-colors group-hover:text-verdigris sm:col-span-5">
+                    {practice.title}
                   </span>
-                  <span className="hidden text-sm text-muted-foreground sm:inline">
-                    Start a brief
+                  <span className="text-sm leading-relaxed text-muted-foreground sm:col-span-6">
+                    {practice.blurb ?? practice.lede}
                   </span>
                 </Link>
               </li>
@@ -194,23 +159,70 @@ export default function Home() {
         </Container>
       </section>
 
+      <section className="border-b border-rule" aria-labelledby="price-heading">
+        <Container className="py-16 lg:py-24">
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <p className="font-mono text-[0.72rem] tracking-[0.18em] text-verdigris uppercase">
+                04 / A place to start
+              </p>
+              <h2
+                id="price-heading"
+                className="mt-4 text-4xl tracking-[-0.03em] sm:text-5xl"
+              >
+                Fixed prices, when the scope is already clear.
+              </h2>
+            </div>
+            <Link
+              href="/engagements"
+              className="text-sm text-verdigris underline-offset-4 hover:underline"
+            >
+              All nine engagements
+            </Link>
+          </div>
+          <ul className="mt-12 grid gap-8 lg:grid-cols-3">
+            {featured.map((item) => (
+              <li key={item.id} className="flex flex-col border-t border-ink pt-6">
+                <p className="font-heading text-4xl tracking-tight">
+                  {formatPrice(item.price, item.unit)}
+                </p>
+                <h3 className="mt-4 text-2xl tracking-tight">{item.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {item.summary}
+                </p>
+                <Link
+                  href={`/contact?intent=${item.intent}&offer=${item.id}`}
+                  className="mt-6 text-sm text-verdigris underline-offset-4 hover:underline"
+                >
+                  Start from this
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-sm text-muted-foreground">
+            Starting prices. The final number depends on complexity and scope.
+          </p>
+        </Container>
+      </section>
+
       <section aria-labelledby="close-heading">
         <Container className="py-20 lg:py-28">
-          <p className="font-mono text-[0.72rem] tracking-[0.18em] text-verdigris uppercase">
-            04 / The standard
-          </p>
           <h2
             id="close-heading"
-            className="mt-4 max-w-4xl text-4xl leading-[1.08] tracking-[-0.03em] text-balance sm:text-6xl"
+            className="max-w-4xl text-4xl leading-[1.08] tracking-[-0.03em] text-balance sm:text-6xl"
           >
-            Your technology deserves more than a quick fix. It deserves solid
-            engineering.
+            A smaller business that needs a senior opinion, or an enterprise in
+            the middle of a transformation.
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Let’s build something together.
+            Let’s discuss the challenge and put a practical, cost-effective
+            plan around it.
           </p>
-          <div className="mt-8">
-            <CtaLink href="/contact">Start a project</CtaLink>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <CtaLink href="/contact">Discuss a challenge</CtaLink>
+            <CtaLink href="/services" variant="outline">
+              See the services
+            </CtaLink>
           </div>
         </Container>
       </section>

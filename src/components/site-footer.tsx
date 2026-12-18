@@ -11,8 +11,8 @@ export function SiteFooter() {
             {site.legalName}
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            An independent engineering practice in the {site.location}.
-            Software, cloud, and infrastructure — built to be depended on.
+            An independent infrastructure practice in the {site.location}.
+            Azure, Microsoft, and the strategy around them.
           </p>
         </div>
         <div>
@@ -48,7 +48,7 @@ export function SiteFooter() {
       <div className="border-t border-rule">
         <Container className="flex flex-col gap-2 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© {site.legalName}</p>
-          <p>Solid engineering. Nothing here is a quick fix.</p>
+          <p>Enterprise-level expertise. Without the enterprise overhead.</p>
         </Container>
       </div>
     </footer>

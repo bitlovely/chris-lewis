@@ -6,165 +6,203 @@ export type Offering = {
 export type Practice = {
   id: string
   index: string
+  short: string
   title: string
   lede: string
+  blurb?: string
   offerings: Offering[]
 }
 
 export const practices: Practice[] = [
   {
-    id: "software",
-    index: "01",
-    title: "Software engineering & product development",
-    lede: "Web and desktop applications, SaaS products, APIs, and the work of making an existing codebase something you can keep building on.",
-    offerings: [
-      {
-        title: "Web Application Development",
-        summary:
-          "Products people use in the browser, structured so the interface and the system behind it stay coherent.",
-      },
-      {
-        title: "Desktop Application Development",
-        summary:
-          "Software that installs and runs on the machine, built to be updated and supported.",
-      },
-      {
-        title: "SaaS Product Development",
-        summary:
-          "A service other people depend on: accounts, boundaries between customers, and a way to operate it.",
-      },
-      {
-        title: "Backend & API Development",
-        summary:
-          "The services behind the product. Stable contracts, sensible data, and room to change.",
-      },
-      {
-        title: "Full-Stack Development",
-        summary:
-          "Interface and server designed as one system, not two projects taped together.",
-      },
-      {
-        title: "System Integration",
-        summary:
-          "Connecting the systems you already have, without a tangle of one-off glue.",
-      },
-      {
-        title: "Application Modernization",
-        summary:
-          "An existing product moved onto a structure you can keep changing.",
-      },
-      {
-        title: "Codebase Refactoring & Optimization",
-        summary:
-          "The code you have, made clearer, faster, and cheaper to work on.",
-      },
-    ],
-  },
-  {
     id: "cloud",
-    index: "02",
-    title: "Cloud & infrastructure architecture",
-    lede: "Architecture and day-to-day engineering for AWS, Azure, Linux, containers, storage, recovery, and the network that ties them together.",
+    index: "01",
+    short: "Cloud",
+    title: "Cloud architecture and cost",
+    lede: "Azure is the center of the work. AWS and Oracle Cloud too, when they are the right place for the workload. The point is a migration you can finish and a bill you can defend.",
     offerings: [
       {
-        title: "Cloud Architecture & Engineering",
+        title: "Microsoft Azure, AWS, and Oracle Cloud",
         summary:
-          "An environment designed around how the business actually runs.",
+          "Architecture and day-to-day engineering on the clouds where the environment actually lives.",
       },
       {
-        title: "AWS & Microsoft Azure",
+        title: "Cloud infrastructure assessments",
         summary:
-          "The two clouds I work in, from the account structure down to day-to-day operation.",
+          "What you have, what it costs, and what is carrying risk you have not named yet.",
       },
       {
-        title: "Linux Systems Administration",
+        title: "Cloud migration planning and execution",
         summary:
-          "The servers underneath, kept current, observable, and understandable.",
+          "What moves, in what order, and the cutover itself — not a slide that stops at the recommendation.",
       },
       {
-        title: "Docker & Containerization",
+        title: "Cloud cost reduction",
         summary:
-          "Workloads packaged so they run the same way from a laptop to production.",
+          "Spend brought back in line with what the business uses. One Azure environment came down 20%.",
       },
       {
-        title: "Virtualization & Infrastructure Management",
-        summary: "The hosts, machines, and boundaries your systems sit on.",
-      },
-      {
-        title: "Storage & Backup Solutions",
+        title: "Hybrid cloud architecture",
         summary:
-          "Data kept where it belongs, with copies you can actually restore.",
-      },
-      {
-        title: "Disaster Recovery & Business Continuity",
-        summary:
-          "A plan for when something important fails — one you can actually carry out.",
-      },
-      {
-        title: "Infrastructure Security",
-        summary:
-          "Access, exposure, and the controls that make a system trustworthy.",
-      },
-      {
-        title: "Networking & Systems Architecture",
-        summary: "How the pieces are allowed to reach each other.",
+          "The data center and the cloud designed as one environment, not two projects that share a name.",
       },
     ],
   },
   {
-    id: "operations",
-    index: "03",
-    title: "DevOps, operations & engineering",
-    lede: "Deployment, monitoring, delivery, and the troubleshooting that keeps a system reliable after it ships.",
+    id: "infrastructure",
+    index: "02",
+    short: "Infrastructure",
+    title: "Infrastructure and enterprise architecture",
+    lede: "Design, modernization, and the unglamorous work of making a data center or a virtual estate something you can still operate.",
     offerings: [
       {
-        title: "Infrastructure Deployment & Management",
-        summary: "Environments stood up and kept in a known state.",
-      },
-      {
-        title: "System Monitoring & Optimization",
+        title: "Infrastructure design and modernization",
         summary:
-          "Seeing what the system is doing before a user has to report it.",
+          "Replace what has become risky to touch, in an order the business can absorb.",
       },
       {
-        title: "CI/CD & Deployment Automation",
+        title: "VMware, VxRail, and virtualization",
         summary:
-          "A path from a change to production that doesn’t depend on memory.",
+          "The virtual estate: capacity, design, and whether it still fits the workloads on it.",
       },
       {
-        title: "Testing & Quality Assurance",
+        title: "Data center architecture and consolidation",
         summary:
-          "Checks that protect the behavior you can’t afford to break.",
+          "Fewer rooms, fewer platforms, and a design you can explain to the people who fund it.",
       },
       {
-        title: "Troubleshooting & Root Cause Analysis",
-        summary: "The actual failure, not the nearest symptom.",
-      },
-      {
-        title: "Performance & Reliability Optimization",
-        summary: "Faster, and less likely to fall over under real use.",
-      },
-      {
-        title: "Infrastructure Modernization",
+        title: "Network administration",
         summary:
-          "Replacing setups that have become risky or expensive to touch.",
+          "How systems are allowed to reach each other, and what should stop being able to.",
       },
       {
-        title: "Technical Consulting & Project Management",
+        title: "Technology evaluation and vendor selection",
         summary:
-          "Scope, sequence, and tradeoffs, from someone who can also do the work.",
+          "A vendor-neutral read on what to buy, and what not to, before the purchase order.",
+      },
+    ],
+  },
+  {
+    id: "recovery",
+    index: "03",
+    short: "Recovery",
+    title: "Storage, backup, and disaster recovery",
+    lede: "Backup that restores, storage that performs, and a disaster-recovery plan someone has actually thought through.",
+    offerings: [
+      {
+        title: "Enterprise backup architecture",
+        summary:
+          "What is protected, how long you can stand to be without it, and whether a restore has been proven.",
+      },
+      {
+        title: "Commvault, Cohesity, and Microsoft Data Protection Manager",
+        summary: "The backup platforms I design and assess in production environments.",
+      },
+      {
+        title: "Pure Storage, NetApp, and Dell EMC",
+        summary:
+          "The arrays themselves: performance, capacity, and whether the design still matches the data.",
+      },
+      {
+        title: "Disaster recovery planning",
+        summary:
+          "What fails over, what does not, and the order of operations when something important is down.",
+      },
+      {
+        title: "Storage performance and capacity assessments",
+        summary:
+          "Where the storage is actually the constraint, and where it is about to be.",
+      },
+    ],
+  },
+  {
+    id: "microsoft",
+    index: "04",
+    short: "Microsoft",
+    title: "Microsoft enterprise",
+    lede: "Identity, mail, endpoints, and Windows. The Microsoft estate most companies already depend on, put in order.",
+    offerings: [
+      {
+        title: "Microsoft 365",
+        summary:
+          "The tenant, the configuration, and the gap between what was purchased and what is in use.",
+      },
+      {
+        title: "Active Directory and Windows Server",
+        summary:
+          "The directory and the servers the rest of the environment still trusts.",
+      },
+      {
+        title: "Microsoft Exchange",
+        summary: "Mail that is supported, recoverable, and not an archaeology project.",
+      },
+      {
+        title: "Microsoft Intune and Windows Autopilot",
+        summary:
+          "Endpoints enrolled, configured, and replaced without a bench full of USB drives.",
+      },
+      {
+        title: "Endpoint management and application deployment",
+        summary:
+          "How software gets to the machines, and how you know it arrived.",
+      },
+    ],
+  },
+  {
+    id: "strategy",
+    index: "05",
+    short: "Strategy",
+    title: "Strategy and fractional CTO consulting",
+    blurb:
+      "Roadmaps, budgets, and fractional CTO consulting when leadership needs a senior owner every month.",
+    lede: "Executive guidance on roadmaps, budgets, and the decisions that should still make sense in five years. Fractional CTO consulting is a monthly engagement for that guidance. It is not a title I have held.",
+    offerings: [
+      {
+        title: "Executive technology consulting",
+        summary:
+          "A senior view in the room where the technical decision is actually made.",
+      },
+      {
+        title: "IT infrastructure roadmaps",
+        summary:
+          "A sequence the organization can follow, not a diagram that expires when the meeting ends.",
+      },
+      {
+        title: "Technology budget planning",
+        summary:
+          "What to fund, what to stop funding, and how to talk about both. I have advised leadership on a $3.5 million IT budget.",
+      },
+      {
+        title: "Technical project leadership",
+        summary:
+          "Someone who can run the work and still understand the design.",
+      },
+      {
+        title: "Infrastructure risk assessments",
+        summary:
+          "The failures that would actually hurt the business, named before they happen.",
+      },
+      {
+        title: "Technology purchasing recommendations",
+        summary: "What to buy, from whom, and what the quote is leaving out.",
+      },
+      {
+        title: "Technical team mentoring",
+        summary:
+          "The engineers you already have, pointed at the right problems.",
       },
     ],
   },
 ]
 
 export const inquiries = [
-  { id: "new-business", label: "Starting a new business" },
-  { id: "saas", label: "Developing a SaaS platform" },
-  { id: "modernize", label: "Modernizing an existing application" },
-  { id: "infrastructure", label: "Improving infrastructure" },
-  { id: "problem", label: "A difficult technical problem" },
-  { id: "ai-draft", label: "An AI-generated application" },
+  { id: "cost", label: "Reduce cloud or IT cost" },
+  { id: "modernize", label: "Modernize infrastructure" },
+  { id: "migrate", label: "Migrate to the cloud" },
+  { id: "reliability", label: "Improve reliability or disaster recovery" },
+  { id: "microsoft", label: "Microsoft 365, identity, or endpoints" },
+  { id: "strategy", label: "Technology strategy or fractional CTO guidance" },
+  { id: "assessment", label: "A fixed-price assessment" },
   { id: "other", label: "Something else" },
 ] as const
 
@@ -174,4 +212,155 @@ export function inquiryById(id: string) {
   return inquiries.find((item) => item.id === id)
 }
 
-export const situations = inquiries.filter((item) => item.id !== "other")
+export type Engagement = {
+  id: string
+  title: string
+  price: number
+  unit?: string
+  summary: string
+  intent: InquiryId
+  featured?: boolean
+}
+
+export const engagements: Engagement[] = [
+  {
+    id: "strategy-call",
+    title: "60-minute IT strategy consultation",
+    price: 150,
+    summary:
+      "A working session on the decision in front of you: cost, risk, a migration, or what to do next.",
+    intent: "strategy",
+    featured: true,
+  },
+  {
+    id: "azure-cost",
+    title: "Azure cloud cost optimization assessment",
+    price: 495,
+    summary:
+      "A review of Azure spend and a practical list of what to change.",
+    intent: "cost",
+    featured: true,
+  },
+  {
+    id: "m365-review",
+    title: "Microsoft 365 configuration review",
+    price: 395,
+    summary:
+      "How 365 and the tenant are actually configured, and what to fix first.",
+    intent: "microsoft",
+  },
+  {
+    id: "backup-dr",
+    title: "Backup and disaster recovery assessment",
+    price: 595,
+    summary:
+      "Whether you can restore what matters, and what the plan is missing.",
+    intent: "reliability",
+  },
+  {
+    id: "vmware",
+    title: "VMware infrastructure assessment",
+    price: 750,
+    summary:
+      "The virtual environment: capacity, risk, and whether the design still fits.",
+    intent: "modernize",
+  },
+  {
+    id: "smb-audit",
+    title: "Small business IT infrastructure audit",
+    price: 995,
+    summary:
+      "A full pass over a smaller environment: servers, cloud, Microsoft, backup, and the gaps.",
+    intent: "assessment",
+  },
+  {
+    id: "migration-roadmap",
+    title: "Cloud migration roadmap",
+    price: 1500,
+    summary:
+      "What moves, in what order, and what it will take. Azure is the usual destination.",
+    intent: "migrate",
+  },
+  {
+    id: "modernization-plan",
+    title: "Enterprise infrastructure modernization plan",
+    price: 2500,
+    summary:
+      "A plan to replace what is aging: sequence, risk, and cost.",
+    intent: "modernize",
+  },
+  {
+    id: "fractional-cto",
+    title: "Fractional CTO consulting, 10 hours monthly",
+    price: 1500,
+    unit: " / month",
+    summary:
+      "Ongoing executive guidance on roadmaps, budget, vendors, and the calls that need a senior owner.",
+    intent: "strategy",
+    featured: true,
+  },
+]
+
+export function engagementById(id: string) {
+  return engagements.find((item) => item.id === id)
+}
+
+export function formatPrice(amount: number, unit = "") {
+  const money = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  }).format(amount)
+  return `${money}${unit}`
+}
+
+export const results = [
+  {
+    figure: "20%",
+    label: "Microsoft Azure cloud cost reduced.",
+  },
+  {
+    figure: "250+",
+    label: "Servers, and 40 TB of data, migrated into Microsoft Azure.",
+  },
+  {
+    figure: "99.95%",
+    label:
+      "Availability, up from 99.5%, after infrastructure and operational changes.",
+  },
+  {
+    figure: "$3.5M",
+    label:
+      "IT budget. Strategic planning, purchasing recommendations, and architectural guidance for executive leadership.",
+  },
+  {
+    figure: "30",
+    label:
+      "Legacy applications modernized. Technical leadership of a six-person infrastructure team.",
+  },
+  {
+    figure: "5+ years",
+    label: "Infrastructure strategies still in use after they were put in place.",
+  },
+] as const
+
+export const levels = [
+  {
+    index: "01",
+    title: "Senior engineer",
+    summary:
+      "I still do the work. Troubleshoot, implement, and stay with a problem until the system behaves.",
+  },
+  {
+    index: "02",
+    title: "Enterprise architect",
+    summary:
+      "Design infrastructure that is scalable, reliable, and cheaper to run than the one it replaces.",
+  },
+  {
+    index: "03",
+    title: "Executive technology advisor",
+    summary:
+      "Guide leadership on budgets, investments, and a plan that should still hold five years out.",
+  },
+] as const

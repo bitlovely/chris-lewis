@@ -6,7 +6,7 @@ import { practices } from "@/lib/services"
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Software engineering, cloud and infrastructure architecture, and the operations work that keeps a system reliable.",
+    "Cloud architecture and cost, infrastructure and enterprise architecture, storage and disaster recovery, Microsoft enterprise, and fractional CTO consulting.",
 }
 
 export default function ServicesPage() {
@@ -18,12 +18,12 @@ export default function ServicesPage() {
             Sheet 02 / Services
           </p>
           <h1 className="mt-4 max-w-3xl text-5xl tracking-[-0.03em] text-balance sm:text-6xl">
-            How I can help.
+            How I can help your business.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Software, the infrastructure it runs on, and the engineering
-            required to operate it. The same standard throughout: practical,
-            secure, scalable, and maintainable.
+            Cloud, infrastructure, recovery, Microsoft, and the strategy that
+            holds them together. Vendor-neutral, and aimed at cost, reliability,
+            and a plan you can keep.
           </p>
         </Container>
       </section>
@@ -40,11 +40,7 @@ export default function ServicesPage() {
               className="shrink-0 font-mono text-[0.72rem] tracking-[0.14em] text-muted-foreground uppercase hover:text-ink"
             >
               <span className="text-verdigris">{practice.index}</span>{" "}
-              {practice.id === "software"
-                ? "Software"
-                : practice.id === "cloud"
-                  ? "Cloud"
-                  : "Operations"}
+              {practice.short}
             </a>
           ))}
         </Container>
@@ -97,14 +93,17 @@ export default function ServicesPage() {
             id="services-close"
             className="max-w-3xl text-4xl tracking-[-0.03em] text-balance sm:text-5xl"
           >
-            If the work spans more than one of these, that’s the usual case.
+            If the work spans more than one of these, that is the usual case.
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Tell me what you’re trying to do. I’ll help you sort out the
-            product, the infrastructure, and how it should run.
+            Tell me what you are trying to reduce, move, or replace. I’ll tell
+            you what is worth doing, and what can wait.
           </p>
-          <div className="mt-8">
-            <CtaLink href="/contact">Start a project</CtaLink>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <CtaLink href="/contact">Discuss a challenge</CtaLink>
+            <CtaLink href="/engagements" variant="outline">
+              See fixed prices
+            </CtaLink>
           </div>
         </Container>
       </section>

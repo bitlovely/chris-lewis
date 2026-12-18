@@ -11,9 +11,10 @@ import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 
 function sheetNumber(pathname: string) {
-  if (pathname.startsWith("/services")) return "02"
-  if (pathname.startsWith("/contact")) return "03"
-  return "01"
+  const match = nav.find((item) =>
+    item.href === "/" ? pathname === "/" : pathname.startsWith(item.href),
+  )
+  return match?.sheet ?? "01"
 }
 
 export function SiteHeader() {
@@ -76,7 +77,7 @@ export function SiteHeader() {
             Sheet {sheet}
           </p>
           <CtaLink href="/contact" className="h-10 px-4">
-            Start a project
+            Discuss a challenge
           </CtaLink>
         </div>
 
@@ -117,17 +118,13 @@ export function SiteHeader() {
                 >
                   {item.label}
                   <span className="font-mono text-xs tracking-[0.16em] text-verdigris uppercase">
-                    {item.href === "/"
-                      ? "01"
-                      : item.href === "/services"
-                        ? "02"
-                        : "03"}
+                    {item.sheet}
                   </span>
                 </Link>
               )
             })}
             <CtaLink href="/contact" className="mt-3">
-              Start a project
+              Discuss a challenge
             </CtaLink>
           </Container>
         </nav>
