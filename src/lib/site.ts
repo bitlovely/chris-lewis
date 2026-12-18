@@ -5,8 +5,8 @@
  * form prepares a brief they can copy. Nothing is stored on the server.
  */
 export const site = {
-  name: "Keel",
-  legalName: "Keel LLC",
+  name: "Christopher Lewis",
+  legalName: "Christopher Lewis",
   contactEmail: "",
   location: "United States",
   role: "IT infrastructure architect",

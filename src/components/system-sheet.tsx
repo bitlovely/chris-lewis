@@ -166,7 +166,7 @@ export function SystemSheet() {
           fontFamily="var(--font-fraunces), Georgia, serif"
           fontSize="18"
         >
-          Keel
+          Lewis
         </text>
         <text
           x="260"

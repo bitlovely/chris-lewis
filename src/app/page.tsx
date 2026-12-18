@@ -1,6 +1,7 @@
 import { Container } from "@/components/container"
 import { CtaLink } from "@/components/cta-link"
 import { SystemSheet } from "@/components/system-sheet"
+import Image from "next/image"
 import {
   engagements,
   formatPrice,
@@ -33,10 +34,11 @@ export default function Home() {
               </em>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              The work I prefer is building web and desktop applications. Around
-              that, I reduce IT cost, modernize infrastructure, migrate to the
-              cloud, and advise on the strategy. Nearly 30 years in IT. I do
-              the engineering, and I advise the people who fund it.
+              I’m Christopher Lewis. The work I prefer is building web and
+              desktop applications. Around that, I reduce IT cost, modernize
+              infrastructure, migrate to the cloud, and advise on the strategy.
+              Nearly 30 years in IT. I do the engineering, and I advise the
+              people who fund it.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <CtaLink href="/contact?intent=applications">
@@ -56,7 +58,22 @@ export default function Home() {
               />
             </dl>
           </div>
-          <div className="lg:col-span-5">
+          <div className="flex flex-col gap-6 lg:col-span-5">
+            <figure className="border border-ink/15 bg-card">
+              <div className="relative aspect-[5/4]">
+                <Image
+                  src="/christopher-lewis.jpg"
+                  alt="Christopher Lewis"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 420px, 100vw"
+                  className="object-cover object-[center_12%]"
+                />
+              </div>
+              <figcaption className="border-t border-ink/10 px-4 py-3 font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase">
+                Christopher Lewis · {site.location}
+              </figcaption>
+            </figure>
             <SystemSheet />
           </div>
         </Container>

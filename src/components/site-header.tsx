@@ -37,12 +37,12 @@ export function SiteHeader() {
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
-          className="font-heading text-xl tracking-tight text-ink"
+          className="font-heading text-lg tracking-tight text-ink sm:text-xl"
         >
           {site.name}
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
           {nav.map((item) => {
             const active =
               item.href === "/"
@@ -72,7 +72,7 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-5 md:flex">
+        <div className="hidden items-center gap-5 lg:flex">
           <p className="hidden font-mono text-[0.68rem] tracking-[0.16em] text-muted-foreground uppercase lg:block">
             Sheet {sheet}
           </p>
@@ -84,7 +84,7 @@ export function SiteHeader() {
         <Button
           variant="outline"
           size="icon"
-          className="size-10 rounded-md md:hidden"
+          className="size-10 rounded-md lg:hidden"
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setOpenPath(open ? null : pathname)}
@@ -98,7 +98,7 @@ export function SiteHeader() {
         <nav
           id="site-menu"
           aria-label="Primary"
-          className="border-t border-rule md:hidden"
+          className="border-t border-rule lg:hidden"
         >
           <Container className="flex flex-col gap-1 py-4">
             {nav.map((item) => {

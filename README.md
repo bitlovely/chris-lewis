@@ -1,8 +1,8 @@
-# Keel
+# Christopher Lewis
 
 A site for an independent practice. Web and desktop application development is the preferred service, with Azure, infrastructure, storage and disaster recovery, Microsoft enterprise, and fractional CTO consulting around it.
 
-The name on the site is a stand-in. Put the LLC’s real name, and the inbox that should receive project briefs, in [`src/lib/site.ts`](src/lib/site.ts). Service lines, results, and fixed-price engagements live in [`src/lib/services.ts`](src/lib/services.ts).
+The practice is Christopher Lewis. The inbox that should receive project briefs is set in [`src/lib/site.ts`](src/lib/site.ts). Service lines, results, and fixed-price engagements live in [`src/lib/services.ts`](src/lib/services.ts).
 
 ## Run it locally
 
